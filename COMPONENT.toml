@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-finger"
 tier = 2
-stability = "scaffold"
+stability = "implemented"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "finger(1)-compatible user information tool"
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Implemented"
+test_evidence = "7 integration tests pass; verified against live /etc/passwd"
+next_milestone = "Idle-time and .plan/.project parity"

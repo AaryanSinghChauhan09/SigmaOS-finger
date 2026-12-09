@@ -1,24 +1,27 @@
 [package]
-name = "sigmaos_finger"
+name = "sigmaos-finger"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-finger"
+description = "TODO"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-finger"
 license = "GPL-3.0-or-later"
-keywords = ["sigmaos", "os", "systems"]
+keywords = ["sigmaos", "os", "systems", "finger", "passwd", "utmp"]
 categories = ["os"]
 publish = false
 
 [lib]
-name = "sigmaos_finger_lib"
+name = "sigmaos-finger"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 
+[[bin]]
+name = "finger"
+path = "src/main.rs"
+
 [dependencies]
 thiserror = "1.0"
-log = "0.4"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
