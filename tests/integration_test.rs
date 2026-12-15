@@ -46,7 +46,7 @@ fn utmp_ignores_non_user_process() {
 #[test]
 fn short_line_formats() {
     let u = parse_passwd("alice:x:1000:1000:Alice A:/home/a:/bin/sh\n").remove(0);
-    let sess = vec![UtcpSession {
+    let sess = [UtcpSession {
         user: "alice".into(),
         line: "pts/0".into(),
         host: "h".into(),
