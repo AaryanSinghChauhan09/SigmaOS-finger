@@ -1,8 +1,6 @@
 //! sigmaos-finger — finger(1)-compatible CLI.
 
-use sigmaos_finger::{
-    find_user, load_passwd, load_utmp, long_output, sessions_for, short_line,
-};
+use sigmaos_finger::{find_user, load_passwd, load_utmp, long_output, sessions_for, short_line};
 use std::env;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -103,7 +101,10 @@ fn main() -> ExitCode {
                     } else {
                         std::fs::read_to_string(home.join(".plan")).ok()
                     };
-                    print!("{}", long_output(u, &sessions, plan.as_deref(), project.as_deref()));
+                    print!(
+                        "{}",
+                        long_output(u, &sessions, plan.as_deref(), project.as_deref())
+                    );
                 } else {
                     println!("{}", short_line(u, &sessions));
                 }

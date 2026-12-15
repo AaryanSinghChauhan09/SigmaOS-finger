@@ -81,11 +81,10 @@ pub fn load_passwd(path: &Path) -> ComponentResult<Vec<PasswdEntry>> {
 
 /// Find a user by exact or case-insensitive name.
 pub fn find_user<'a>(entries: &'a [PasswdEntry], name: &str) -> Option<&'a PasswdEntry> {
-    entries.iter().find(|e| e.name == name).or_else(|| {
-        entries
-            .iter()
-            .find(|e| e.name.eq_ignore_ascii_case(name))
-    })
+    entries
+        .iter()
+        .find(|e| e.name == name)
+        .or_else(|| entries.iter().find(|e| e.name.eq_ignore_ascii_case(name)))
 }
 
 /// A utmp login session record (x86_64 glibc `struct utmp`, 384 bytes).
@@ -181,7 +180,11 @@ pub fn short_line(user: &PasswdEntry, sessions: &[&UtcpSession]) -> String {
         if i > 0 {
             out.push('\n');
         }
-        let where_ = if s.host.is_empty() { "".to_string() } else { format!(" ({})", s.host) };
+        let where_ = if s.host.is_empty() {
+            "".to_string()
+        } else {
+            format!(" ({})", s.host)
+        };
         out.push_str(&format!(
             "{:<8} {:<12} {:<8} {} {}{}",
             user.name,
@@ -196,10 +199,22 @@ pub fn short_line(user: &PasswdEntry, sessions: &[&UtcpSession]) -> String {
 }
 
 /// Long-format finger output for a user (finger -l style).
-pub fn long_output(user: &PasswdEntry, sessions: &[&UtcpSession], plan: Option<&str>, project: Option<&str>) -> String {
+pub fn long_output(
+    user: &PasswdEntry,
+    sessions: &[&UtcpSession],
+    plan: Option<&str>,
+    project: Option<&str>,
+) -> String {
     let mut out = String::new();
-    out.push_str(&format!("Login: {:<16}Name: {}\n", user.name, user.gecos_fields().0));
-    out.push_str(&format!("Directory: {}\tShell: {}\n", user.home, user.shell));
+    out.push_str(&format!(
+        "Login: {:<16}Name: {}\n",
+        user.name,
+        user.gecos_fields().0
+    ));
+    out.push_str(&format!(
+        "Directory: {}\tShell: {}\n",
+        user.home, user.shell
+    ));
     if !sessions.is_empty() {
         out.push_str("On since ");
         let mut first = true;
@@ -208,7 +223,11 @@ pub fn long_output(user: &PasswdEntry, sessions: &[&UtcpSession], plan: Option<&
                 out.push_str(", ");
             }
             first = false;
-            out.push_str(&format!("{} on {}", format_login_time(s.login_time), s.line));
+            out.push_str(&format!(
+                "{} on {}",
+                format_login_time(s.login_time),
+                s.line
+            ));
             if !s.host.is_empty() {
                 out.push_str(&format!(" from {}", s.host));
             }
@@ -219,7 +238,11 @@ pub fn long_output(user: &PasswdEntry, sessions: &[&UtcpSession], plan: Option<&
     }
     let (_n, office, phone) = user.gecos_fields();
     if !office.is_empty() || !phone.is_empty() {
-        out.push_str(&format!("Office: {}{}\n", office, if !phone.is_empty() { ", " } else { "" }));
+        out.push_str(&format!(
+            "Office: {}{}\n",
+            office,
+            if !phone.is_empty() { ", " } else { "" }
+        ));
         if !phone.is_empty() {
             out.push_str(&format!("Phone: {}\n", phone));
         }

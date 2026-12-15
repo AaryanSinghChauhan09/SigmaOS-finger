@@ -7,7 +7,10 @@ fn parses_passwd() {
     assert_eq!(p.len(), 2);
     assert_eq!(p[1].name, "alice");
     let (n, o, ph) = p[1].gecos_fields();
-    assert_eq!((n.as_str(), o.as_str(), ph.as_str()), ("Alice A", "Room 1", "555-1234"));
+    assert_eq!(
+        (n.as_str(), o.as_str(), ph.as_str()),
+        ("Alice A", "Room 1", "555-1234")
+    );
 }
 
 #[test]
@@ -43,7 +46,12 @@ fn utmp_ignores_non_user_process() {
 #[test]
 fn short_line_formats() {
     let u = parse_passwd("alice:x:1000:1000:Alice A:/home/a:/bin/sh\n").remove(0);
-    let sess = vec![UtcpSession { user: "alice".into(), line: "pts/0".into(), host: "h".into(), login_time: 1_700_000_000 }];
+    let sess = vec![UtcpSession {
+        user: "alice".into(),
+        line: "pts/0".into(),
+        host: "h".into(),
+        login_time: 1_700_000_000,
+    }];
     let refs: Vec<_> = sess.iter().collect();
     let line = short_line(&u, &refs);
     assert!(line.contains("alice"));
