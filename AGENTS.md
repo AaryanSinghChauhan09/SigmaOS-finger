@@ -25,3 +25,7 @@ cargo fmt --check
   utmp database (`/var/run/utmp`) for login sessions.
 - `-s` short output (name/tty/idle/login) and `-l` long output
   (plan, mail status hint) mirror upstream finger's two formats.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-finger-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
