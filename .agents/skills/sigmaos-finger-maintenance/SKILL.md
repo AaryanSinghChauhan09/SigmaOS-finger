@@ -1,6 +1,6 @@
 ---
 name: sigmaos-finger-maintenance
-description: Maintain SigmaOS-finger (system): finger(1)-compatible user information tool
+description: "Maintain SigmaOS-finger (system): finger(1)-compatible user information tool"
 ---
 
 # SigmaOS-finger Maintenance & Parity Skill
