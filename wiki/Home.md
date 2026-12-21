@@ -4,7 +4,7 @@ finger(1)-compatible user information tool
 
 ## Overview
 
-`SigmaOS-finger` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-finger` — finger(1)-compatible user information tool. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
