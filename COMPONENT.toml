@@ -8,7 +8,7 @@ description = "finger(1)-compatible user information tool"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["finger", "sigmaos-finger"]
 depends_on = []
 
 [maturity]
