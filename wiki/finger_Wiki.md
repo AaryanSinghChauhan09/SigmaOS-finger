@@ -6,7 +6,7 @@ finger(1)-compatible user information tool
 
 SigmaOS-finger is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `finger`, `sigmaos-finger`
 
 **Depends on:** (none)
 
