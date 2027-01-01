@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: finger(1)-compatible user information tool
- finger(1)-compatible user information tool
+ SigmaOS component: finger(1)-compatible user information tool
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
