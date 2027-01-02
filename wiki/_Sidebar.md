@@ -1,6 +1,7 @@
 ## SigmaOS-finger
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-finger — Development Plan
 - [finger_Wiki](finger_Wiki.md) — SigmaOS-finger Component Wiki
 
 ## Fleet
