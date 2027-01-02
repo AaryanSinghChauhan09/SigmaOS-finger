@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-finger — finger(1)-compatible CLI.
 
 use sigmaos_finger::{find_user, load_passwd, load_utmp, long_output, sessions_for, short_line};
